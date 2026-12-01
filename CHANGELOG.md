@@ -1,5 +1,12 @@
 # @cryptflare/sdk
 
+## 1.3.4
+
+### Patch Changes
+
+- 6c28f25: `SubscriptionResponse` has a `bundle` field: the Buun Group bundle on the organisation (`grantId`, `mode`, `plan`, `endsAt`), or null. The error code registry adds `BUNDLE_GRANTS_DISABLED`, `BUNDLE_GRANT_NOT_FOUND`, `BUNDLE_GRANT_ALREADY_CLAIMED`, `BUNDLE_GRANT_NOT_LINKED`, `BUNDLE_GRANT_UNAVAILABLE` and `BUNDLE_GRANT_TARGET_UNSUITABLE`, from the new `/v1/billing/bundle-grants` routes (off unless the API turns them on).
+- 0d6ebc2: `TotpSetupResponse` has an optional `setupToken`. Send it back with the first code to `/v1/auth/totp/verify-setup`: it holds the exact secret the QR code showed, so a second setup started in between can no longer make a correct code fail.
+
 ## 1.3.3
 
 ### Patch Changes

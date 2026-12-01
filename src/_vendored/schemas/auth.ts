@@ -71,6 +71,7 @@ export type AvatarShuffleResponse = {
 export type TotpSetupResponse = {
     otpauthUri: string;
     secret: string;
+    setupToken?: string | undefined;
 };
 export type TotpCodeBody = {
     code: string;

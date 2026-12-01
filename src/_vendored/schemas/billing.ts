@@ -25,6 +25,13 @@ export type SubscriptionResponse = {
     stripeSubscriptionId: string | null;
     currentPeriodEnd: string | null;
     cancelAtPeriodEnd: boolean;
+    /** The Buun bundle on this organisation (`BundleGrantNoticeSchema`), or null. */
+    bundle: {
+        grantId: string;
+        mode: 'new' | 'on_top';
+        plan: 'pro' | 'team';
+        endsAt: string | null;
+    } | null;
 };
 export type Invoice = {
     id: string;
