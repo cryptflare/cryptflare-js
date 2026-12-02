@@ -76,13 +76,13 @@ export type RevealedSingleSecret = {
  */
 export type GenerateSecret = {
     bytes?: number | undefined;
-    encoding?: "base64url" | "hex" | undefined;
+    encoding?: "alphanumeric" | "base64url" | "hex" | undefined;
 };
 export type CreateSecretBody = {
     description?: string | null | undefined;
     generate?: {
         bytes?: number | undefined;
-        encoding?: "base64url" | "hex" | undefined;
+        encoding?: "alphanumeric" | "base64url" | "hex" | undefined;
     } | undefined;
     key: string;
     metadata?: Record<string, string> | null | undefined;
@@ -92,7 +92,7 @@ export type CreateSecretBody = {
 export type RotateSecretBody = {
     generate?: {
         bytes?: number | undefined;
-        encoding?: "base64url" | "hex" | undefined;
+        encoding?: "alphanumeric" | "base64url" | "hex" | undefined;
     } | undefined;
     value?: string | undefined;
 };

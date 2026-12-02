@@ -1,5 +1,11 @@
 # @cryptflare/sdk
 
+## 1.4.0
+
+### Minor Changes
+
+- 1f540b7: Add the `alphanumeric` encoding for generated secrets: letters and digits only, for a destination that refuses `-` and `_`. It carries the same entropy as the requested number of bytes (32 bytes give 43 characters). Pass `generate: { encoding: 'alphanumeric' }` when creating or rotating a secret.
+
 ## 1.3.4
 
 ### Patch Changes
