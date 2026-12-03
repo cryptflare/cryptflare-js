@@ -1,5 +1,11 @@
 # @cryptflare/sdk
 
+## 1.4.1
+
+### Patch Changes
+
+- bcfa31e: The sync drift report type now carries `blocked`: CryptFlare keys the destination already had before CryptFlare wrote them. Sync leaves those live values unchanged until a person takes them over.
+
 ## 1.4.0
 
 ### Minor Changes

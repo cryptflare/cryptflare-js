@@ -108,6 +108,7 @@ export type SyncConnectionListResponse = {
 };
 export type SyncDriftResponse = {
     data: {
+        blocked: string[];
         checkedAt: string;
         destinationKeyCount: number;
         inSync: string[];
