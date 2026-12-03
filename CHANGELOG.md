@@ -1,5 +1,11 @@
 # @cryptflare/sdk
 
+## 1.4.2
+
+### Patch Changes
+
+- b545362: `syncConnections.create` accepts a workspace slug for `workspaceId` and an environment slug for `environmentId`, as well as ids.
+
 ## 1.4.1
 
 ### Patch Changes
