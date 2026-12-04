@@ -1,6 +1,12 @@
 import { APIResource, enc } from './api-resource'
 import type { RequestOptions } from '../types/options'
-import type { EnvironmentListResponse, EnvironmentResponse, ResolvePathResponse } from '../types'
+import type {
+  EnvironmentListResponse,
+  EnvironmentResponse,
+  ResolvePathResponse,
+  SecretMarkersInput,
+  SecretMarkersResponse,
+} from '../types'
 
 type EnvScope = { organisation?: string; workspace?: string; environment?: string }
 
@@ -44,6 +50,29 @@ export class Environments extends APIResource {
       {
         method: 'DELETE',
         path: `${wsBase(organisation, workspace)}/${enc(environment)}`,
+      },
+      options,
+    )
+  }
+
+  /**
+   * `POST /v1/organisations/:org/secret-markers`. Requires `secrets:list`.
+   *
+   * A change marker per environment (up to 100 per call), in the order
+   * asked, that moves whenever a secret in it is added, changed, rotated or
+   * removed. Compare it with the last one seen to skip listing environments
+   * that did not change. `marker` is null for an unknown environment.
+   */
+  markers(
+    input: { organisation?: string; environments: SecretMarkersInput['environments'] },
+    options?: RequestOptions,
+  ): Promise<SecretMarkersResponse['data']> {
+    const organisation = this.resolveOrg(input)
+    return this.requestData<SecretMarkersResponse['data']>(
+      {
+        method: 'POST',
+        path: `/v1/organisations/${enc(organisation)}/secret-markers`,
+        body: { environments: input.environments },
       },
       options,
     )
