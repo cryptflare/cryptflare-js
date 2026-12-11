@@ -4,6 +4,7 @@ import type {
   SyncConnectionCreatedResponse,
   SyncConnectionDetailResponse,
   SyncConnectionListResponse,
+  SyncConsolidateResponse,
   SyncDriftResponse,
   SyncFederationMetadataResponse,
   SyncHandshakeConfirmedResponse,
@@ -57,6 +58,13 @@ export class SyncConnections extends APIResource {
       { method: 'POST', path: base(org), body },
       options,
     )
+  }
+
+  /** `POST .../sync-connections/consolidate`: folds per-secret duplicates into one per destination. `dryRun` lists only. */
+  consolidate(input: OrgInput & { dryRun?: boolean } = {}, options?: RequestOptions) {
+    const path = `${base(this.resolveOrg(input))}/consolidate`
+    const body = { dryRun: input.dryRun ?? false }
+    return this.request<SyncConsolidateResponse>({ method: 'POST', path, body }, options)
   }
 
   /**

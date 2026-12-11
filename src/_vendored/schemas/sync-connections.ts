@@ -31,7 +31,10 @@ export type SyncConnectionCreatedResponse = {
     data: {
         createdAt: string;
         enabled: number;
+        excludeKeys: string[] | null;
         id: string;
+        keyFilter: string[] | null;
+        merged: boolean;
         provider: "aws_sm" | "azure_kv" | "cloudflare" | "gcp_sm" | "github" | "k8s" | "netlify" | "railway" | "vercel";
         providerConfig: Record<string, unknown>;
         syncMode: "auto" | "manual";
