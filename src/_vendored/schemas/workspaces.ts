@@ -12,6 +12,9 @@ export type WorkspaceItem = {
     id: string;
     name: string;
     organisation_id: string;
+    placed_at: string | null;
+    placed_in_id: string | null;
+    placed_prefix: string | null;
     slug: string;
 };
 /** One row of the workspace list: the workspace plus creator details and a count. */
@@ -24,6 +27,9 @@ export type WorkspaceListItem = {
     id: string;
     name: string;
     organisation_id: string;
+    placed_at: string | null;
+    placed_in_id: string | null;
+    placed_prefix: string | null;
     slug: string;
 };
 export type WorkspaceListResponse = {
@@ -36,6 +42,9 @@ export type WorkspaceListResponse = {
         id: string;
         name: string;
         organisation_id: string;
+        placed_at: string | null;
+        placed_in_id: string | null;
+        placed_prefix: string | null;
         slug: string;
     }[];
 };
@@ -46,6 +55,9 @@ export type WorkspaceResponse = {
         id: string;
         name: string;
         organisation_id: string;
+        placed_at: string | null;
+        placed_in_id: string | null;
+        placed_prefix: string | null;
         slug: string;
     };
 };

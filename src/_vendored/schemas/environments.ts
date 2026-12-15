@@ -7,16 +7,24 @@ export type CreateEnvironmentBody = {
 };
 export type EnvironmentItem = {
     created_at: string;
+    home_workspace_id: string;
     id: string;
     name: string;
+    origin_name: string | null;
+    origin_slug: string | null;
+    origin_workspace_id: string | null;
     slug: string;
     workspace_id: string;
 };
 /** One row of the environment list: the environment plus its counts. */
 export type EnvironmentListItem = {
     created_at: string;
+    home_workspace_id: string;
     id: string;
     name: string;
+    origin_name: string | null;
+    origin_slug: string | null;
+    origin_workspace_id: string | null;
     pods_count: number;
     secrets_count: number;
     slug: string;
@@ -99,8 +107,12 @@ export type ResolvePathResponse = {
 export type EnvironmentListResponse = {
     data: {
         created_at: string;
+        home_workspace_id: string;
         id: string;
         name: string;
+        origin_name: string | null;
+        origin_slug: string | null;
+        origin_workspace_id: string | null;
         pods_count: number;
         secrets_count: number;
         slug: string;
@@ -110,8 +122,12 @@ export type EnvironmentListResponse = {
 export type EnvironmentResponse = {
     data: {
         created_at: string;
+        home_workspace_id: string;
         id: string;
         name: string;
+        origin_name: string | null;
+        origin_slug: string | null;
+        origin_workspace_id: string | null;
         slug: string;
         workspace_id: string;
     };

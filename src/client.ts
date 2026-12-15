@@ -42,6 +42,7 @@ import {
   Usage,
   Waitlist,
   WellKnown,
+  WorkspaceRules,
   Workspaces,
 } from './resources'
 import type { ResourceDefaults } from './resources'
@@ -92,6 +93,7 @@ export class CryptFlare {
   readonly tokens: Tokens
   readonly transfers: Transfers
   readonly usage: Usage
+  readonly workspaceRules: WorkspaceRules
   readonly workspaces: Workspaces
 
   // -- Identity / session ---------------------------------------------------
@@ -198,6 +200,7 @@ export class CryptFlare {
     this.usage = new Usage(r, defaults)
     this.waitlist = new Waitlist(r, defaults)
     this.wellKnown = new WellKnown(r, defaults)
+    this.workspaceRules = new WorkspaceRules(r, defaults)
     this.workspaces = new Workspaces(r, defaults)
   }
 }

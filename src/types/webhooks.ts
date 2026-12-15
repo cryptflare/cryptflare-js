@@ -53,8 +53,14 @@ export const WEBHOOK_EVENT_TYPES = [
   'pod.deleted',
   // Workspaces
   'workspace.created',
+  'workspace.placed',
+  'workspace.restored',
   'workspace.delete_requested',
   'workspace.deleted',
+  // Workspace naming rules
+  'workspace_rule.created',
+  'workspace_rule.updated',
+  'workspace_rule.deleted',
   // Members
   'member.invited',
   'member.removed',

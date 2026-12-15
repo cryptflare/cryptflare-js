@@ -1,5 +1,15 @@
 # @cryptflare/sdk
 
+## 1.7.0
+
+### Minor Changes
+
+- dce57f0: Place a workspace in another, by hand or by a naming rule.
+  - Add `workspaces.move({ workspace, targetWorkspaceId, prefix, dryRun })`: the environments move into the target with a prefix, so `peak-web` placed in `peak` gives `web-production`. `dryRun` answers the result first. Requests that use the old names keep working.
+  - Add `workspaces.restore()` to move a placed workspace back to the top level. `workspaces.list()` now returns `placed_in_id`, `placed_prefix` and `placed_at`, and takes `placed: 'exclude'` to list top-level workspaces only.
+  - Add `workspaceRules` with `list`, `create`, `update`, `delete`, `preview` and `apply`.
+  - Add the `workspace.placed`, `workspace.restored` and `workspace_rule.*` webhook event types.
+
 ## 1.6.0
 
 ### Minor Changes

@@ -36,6 +36,7 @@ export type * from './teams'
 export type * from './tokens'
 export type * from './transfers'
 export type * from './waitlist'
+export type * from './workspace-placement'
 export type * from './workspaces'
 
 import type { SecretListItem, SecretVersion } from './secrets'
